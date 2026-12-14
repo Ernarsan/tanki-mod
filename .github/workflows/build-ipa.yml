@@ -1,7 +1,6 @@
-// GitHub Actions / macos runner - builds an unsigned Tanki-mod .ipa artifact.
-// Repo root is the mod folder (contains core.js, ios-app/, dist/). Steps:
-// rebuild JS bundle -> generate Swift payload -> xcodebuild (no signing) ->
-// wrap .app into Payload/ -> zip to .ipa -> upload artifact.
+# GitHub Actions / macOS runner - builds an unsigned Tanki-mod .ipa artifact.
+# Repo root is the mod folder. Steps: rebuild JS bundle -> generate Swift payload
+# -> xcodebuild (no signing) -> wrap .app into Payload/ -> zip to .ipa -> upload.
 name: build-ipa
 
 on:
