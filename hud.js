@@ -12,7 +12,9 @@
   const box = document.createElement('div');
   box.id = '__tankiHud';
   box.style.cssText = [
-    'position:fixed', 'left:12px', 'top:12px', 'z-index:2147483600',
+    'position:fixed', 'left:calc(12px + env(safe-area-inset-left))',
+    'top:calc(12px + env(safe-area-inset-top))',
+    'z-index:2147483600',
     'font:600 12px/1.45 BaseFontMedium,Rubik,monospace', 'color:#d6e4ff',
     'text-shadow:0 1px 2px rgba(0,0,0,.9)', 'pointer-events:none',
     'white-space:pre', 'letter-spacing:.2px',

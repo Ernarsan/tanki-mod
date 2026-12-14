@@ -142,6 +142,15 @@
   rowToggle(p, 'Chat Macros', 'Hotkeys 1/2/3 send quick phrases', () => cfg.lobby.macro_chat, (v) => (cfg.lobby.macro_chat = v));
   p.appendChild(el('div', 'tm-head', 'Diagnostics'));
   rowToggle(p, 'WS Debug', 'Log decoded websocket frames to console', () => cfg.ws.debug, (v) => (cfg.ws.debug = v));
+  const irow = el('div', 'tm-row');
+  irow.appendChild(el('div', 'tm-label', 'Inspect'));
+  const ibtn = el('div', 'tm-toggle');
+  ibtn.style.cssText = 'background:#2a3a5a;border-radius:8px;width:auto;padding:4px 12px;height:auto;font-size:11px;';
+  ibtn.textContent = 'RUN';
+  ibtn.onclick = () => { const r = Mod.inspect && Mod.inspect(); if (r) { const n = document.createElement('div'); n.className = 'tm-note'; n.textContent = 'Canvases: ' + r.canvases.map(c => c.ctx + ' ' + c.cssW + 'x' + c.cssH + (c.visible?'':'(hidden)')).join(', ') + '\nWS ents: ' + r.entities + (r.entitySample[0] ? '\nsample: ' + JSON.stringify(r.entitySample[0]) : '\n(no positions decoded yet)'); panels.misc.appendChild(n); } };
+  irow.appendChild(ibtn);
+  p.appendChild(irow);
+  note(p, 'Inspect: prints canvas types (2d/webgl) + WS entity count to console and here.');
   note(p, 'Damage / Godmode are server-authoritative in Tanki. A client cannot raise its own damage or HP without a server flaw " no client patch ships that.');
   })();
 

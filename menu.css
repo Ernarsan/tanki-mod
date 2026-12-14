@@ -1,7 +1,11 @@
 /* CSS / Tanki Online web mod " ClickGUI theme ported from the ImGui source */
 #__tankiMenu, #__tankiMenu * { box-sizing: border-box; font-family: BaseFontMedium, Rubik, sans-serif; }
 #__tankiMenu {
- position: fixed; z-index: 2147483600; width: 560px; height: 360px;
+ position: fixed; z-index: 2147483600;
+ width: min(560px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+ height: min(360px, calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ top: calc(12px + env(safe-area-inset-top));
+ left: calc(12px + env(safe-area-inset-left));
  background: #131313f2; border: 1px solid #4a4a4a; border-radius: 16px;
  color: #fff; display: flex; overflow: hidden; backdrop-filter: blur(10px);
  box-shadow: 0 24px 80px rgba(0,0,0,.6); user-select: none; pointer-events: auto;
@@ -46,3 +50,16 @@
 #__tankiMenu .tm-slider .tm-val { font-size: 10.5px; color: #9a9a9a; }
 #__tankiMenu .tm-note { font-size: 10.5px; color: #8a6b3a; padding: 8px 10px; border: 1px dashed #5a4a2a; border-radius: 8px; }
 #__tankiMenu .tm-head { font-size: 11px; color: #6b6b6b; text-transform: uppercase; letter-spacing: .6px; margin: 2px 2px 0; }
+
+/* iPhone landscape (15/15 Pro ~852x393pt): tighten so everything fits */
+@media (max-height: 430px) {
+ #__tankiMenu { width: min(600px, calc(100vw - 20px)); height: min(320px, calc(100vh - 12px)); top: calc(6px + env(safe-area-inset-top)); left: calc(6px + env(safe-area-inset-left)); }
+ #__tankiMenu .tm-sidebar { width: 108px; padding: 8px 6px; }
+ #__tankiMenu .tm-brand { font-size: 12px; padding: 4px 6px 8px; }
+ #__tankiMenu .tm-tab { padding: 7px 8px; font-size: 11.5px; }
+ #__tankiMenu .tm-content { padding: 10px 12px; gap: 7px; }
+ #__tankiMenu .tm-row { padding: 8px 10px; }
+ #__tankiMenu .tm-row .tm-label { font-size: 11.5px; }
+ #__tankiMenu .tm-row .tm-desc { font-size: 9.5px; }
+ #__tankiMenu .tm-slider { width: 120px; }
+}

@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const order = ['core', 'ws', 'esp', 'aim', 'hud', 'visual', 'radar', 'lobby', 'menu', 'loader'];
+const order = ['core', 'ws', 'esp', 'aim', 'hud', 'visual', 'radar', 'lobby', 'inspect', 'menu', 'loader'];
 const dir = __dirname;
 const parts = order.map((n) => fs.readFileSync(path.join(dir, n + '.js'), 'utf8'));
 const css = fs.readFileSync(path.join(dir, 'menu.css'), 'utf8');

@@ -10,12 +10,15 @@
   Mod._radarInstalled = true;
 
   const SIZE = 168, RANGE = 300; // world units shown edge-to-edge
+  // shrink on short (landscape phone) screens
+  const disp = Math.min(SIZE, Math.max(110, Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.42)));
   const cv = document.createElement('canvas');
   cv.id = '__tankiRadar';
   cv.width = SIZE; cv.height = SIZE;
   cv.style.cssText = [
-    'position:fixed', 'right:12px', 'bottom:12px', 'width:' + SIZE + 'px',
-    'height:' + SIZE + 'px', 'z-index:2147483600', 'pointer-events:none',
+    'position:fixed', 'right:calc(10px + env(safe-area-inset-right))',
+    'bottom:calc(10px + env(safe-area-inset-bottom))', 'width:' + disp + 'px',
+    'height:' + disp + 'px', 'z-index:2147483600', 'pointer-events:none',
     'border-radius:50%', 'background:rgba(6,14,22,.78)',
     'box-shadow:0 0 0 1px rgba(90,150,255,.35),0 8px 24px rgba(0,0,0,.5)',
     'display:none',

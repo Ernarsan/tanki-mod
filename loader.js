@@ -12,14 +12,15 @@
  const b = document.createElement('div');
  b.id = '__tankiBtn';
  b.textContent = 'TM';
- b.style.cssText = [
- 'position:fixed', 'right:14px', 'top:14px', 'width:44px', 'height:44px',
- 'border-radius:50%', 'background:var(--tm-accent,#4B69FE)', 'color:#fff',
- 'display:flex', 'align-items:center', 'justify-content:center',
- 'font:700 13px BaseFontBold,Rubik,sans-serif', 'z-index:2147483647',
- 'pointer-events:auto', 'box-shadow:0 8px 24px rgba(0,0,0,.5)',
- 'cursor:pointer', 'user-select:none', '-webkit-tap-highlight-color:transparent',
- ].join(';');
+    b.style.cssText = [
+      'position:fixed', 'right:calc(14px + env(safe-area-inset-right))',
+      'top:calc(14px + env(safe-area-inset-top))', 'width:44px', 'height:44px',
+      'border-radius:50%', 'background:var(--tm-accent,#4B69FE)', 'color:#fff',
+      'display:flex', 'align-items:center', 'justify-content:center',
+      'font:700 13px BaseFontBold,Rubik,sans-serif', 'z-index:2147483647',
+      'pointer-events:auto', 'box-shadow:0 8px 24px rgba(0,0,0,.5)',
+      'cursor:pointer', 'user-select:none', '-webkit-tap-highlight-color:transparent',
+    ].join(';');
  const acc = Mod.config.accent || '#4B69FE';
  b.style.background = acc;
  b.addEventListener('click', () => Mod.setMenu && Mod.setMenu(!Mod.config.menu_open));
