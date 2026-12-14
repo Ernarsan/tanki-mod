@@ -1,0 +1,6 @@
+build/
+ios-app/build/
+dist/
+node_modules/
+*.ipa
+*.xcuserstate

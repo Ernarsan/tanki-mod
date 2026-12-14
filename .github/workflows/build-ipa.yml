@@ -1,0 +1,68 @@
+// GitHub Actions / macos runner - builds an unsigned Tanki-mod .ipa artifact.
+// Repo root is the mod folder (contains core.js, ios-app/, dist/). Steps:
+// rebuild JS bundle -> generate Swift payload -> xcodebuild (no signing) ->
+// wrap .app into Payload/ -> zip to .ipa -> upload artifact.
+name: build-ipa
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build JS bundle
+        run: node build.js
+
+      - name: Generate Swift payload
+        run: |
+          set -euo pipefail
+          SRC="dist/inject.txt"
+          OUT="ios-app/TankiMod/ModInjection.generated.swift"
+          node -e "const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const b='// generated from dist/inject.txt\nimport Foundation\nenum ModInjection {\n    static let source: String = '+JSON.stringify(s)+'\n}\n';fs.writeFileSync(process.argv[2],b);" "$SRC" "$OUT"
+          echo "payload bytes: $(wc -c < "$OUT")"
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build app (unsigned)
+        working-directory: ios-app
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project TankiMod.xcodeproj \
+            -scheme TankiMod \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          set -euo pipefail
+          APP="ios-app/build/Build/Products/Release-iphoneos/TankiMod.app"
+          if [ ! -d "$APP" ]; then echo "app not found"; ls -R ios-app/build || true; exit 1; fi
+          rm -rf out && mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          cd out
+          /usr/bin/zip -qry TankiMod.ipa Payload
+          ls -la TankiMod.ipa
+
+      - name: Upload ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: TankiMod-ipa
+          path: out/TankiMod.ipa
